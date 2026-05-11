@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* adamhartwig.co.uk palette: amber field + grain + dark copy */
+:root {
+  --background: #ffc300;
+  --foreground: #222222;
+  --muted: #605f5f;
+  --border: rgba(34, 34, 34, 0.12);
+  --accent: #02c9c9;
+  --theme-pink: #e9a1b9;
+  --theme-green: #c2d53f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-display-font), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #ffc300;
+  background-image: url("https://www.adamhartwig.co.uk/images/bg/grain.png");
+  background-position: center 0;
+  background-repeat: repeat;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(179, 212, 252, 0.99);
+  color: var(--foreground);
+}
+
+.section-screen {
+  min-height: 100vh;
+  padding: clamp(3rem, 8vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Reference site uses subtle full-page texture; optional edge soften */
+.grain-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.35;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+  .section-screen {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+  }
+}
